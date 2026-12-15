@@ -1,0 +1,3 @@
+# Keep the worksheet copies byte-identical to the gist.
+worksheet/* -text
+*.xlsx binary
