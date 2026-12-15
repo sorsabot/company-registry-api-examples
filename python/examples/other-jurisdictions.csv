@@ -1,0 +1,9 @@
+document_ref,supplied_name,jurisdiction,identifier_scheme,supplied_number,register_name,register_number,register_record_url,checked_on,decision,notes
+NO-agreement-sample,Equinor ASA,NO,Norwegian organisation number,923609016,,,,,,
+NO-form-sample,Equinor ASA,NO,Norwegian organisation number,914778271,,,,,,
+CZ-agreement-sample,ŠKODA AUTO a.s.,CZ,Czech company ID (IČO),00177041,,,,,,
+CZ-spreadsheet-sample,Škoda Auto a.s.,CZ,Czech company ID (IČO),177041,,,,,,
+FR-agreement-sample,Danone S.A.,FR,SIREN,552 032 534,,,,,,
+FR-spend-sample,Danone,FR,,,,,,,,
+PL-agreement-sample,ORLEN S.A.,PL,KRS number,0000028860,,,,,,
+PL-tax-sample,ORLEN S.A.,PL,NIP (tax identification number),7740001454,,,,,,
