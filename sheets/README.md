@@ -30,10 +30,19 @@ These steps follow Google's guide,
    *Loading...*, then the table spills into the cells below and to the right,
    which must be empty.
 
+If the spreadsheet's locale writes decimals with a comma, separate the
+arguments with semicolons instead: `=COMPANY_SEARCH("TESCO STORES";"GB";5)`.
+In a spreadsheet set to Finland the comma form showed `#ERROR!` with a formula
+parse error, and the semicolon form worked. This applies to every formula in
+this file.
+
 Before typing registry numbers, select their column and choose
-**Format > Number > Plain text**, so `00519500` stays `00519500`. If a number
-arrives as a number, `COMPANY_ID_BY_NUMBER` refuses it rather than search
-for `519500`.
+**Format > Number > Plain text**, so `00519500` stays `00519500`; a single
+number can also be typed as `="00519500"`. Format first. A cell that already
+holds the number `519500` keeps that value when it is switched to plain text,
+and the function then answers that no current record lists `519500`. If a
+number arrives as a number, `COMPANY_ID_BY_NUMBER` refuses it rather than
+search for `519500`.
 
 Google's guide says custom functions "never ask users to authorize access to
 personal data" and lists URL Fetch and Cache among the services they may use.
@@ -74,6 +83,46 @@ sheet. For more than a few dozen rows use the
 
 ## What was and was not verified
 
+### In Google Sheets, 16 December 2026
+
+`Code.gs` was pasted unchanged into the Apps Script project of a new
+spreadsheet and saved. Neither saving nor the first formula asked for
+authorization. The spreadsheet's locale was Finland, so the arguments are
+separated with semicolons and Sheets' own messages are in Finnish.
+
+| Formula as typed | What the cell showed |
+| --- | --- |
+| `=COMPANY_SEARCH("TESCO STORES";"GB";5)` | A table four columns wide and four rows tall: the header row, two rows whose names begin TESCO STORES, both `active` and `GB`, then "Powered by Coragrid". |
+| `=COMPANY_ID_BY_NUMBER(A1;B1)`, with A1 set to plain text before `00519500` was typed and B1 `GB` | `co_4ea8j6fq56v3t3rbp4yx91dt5k` |
+| `=COMPANY_ID_BY_NUMBER(F1;G1)`, with F1 `="00519500"` and G1 `GB` | An ID beginning `co_4ea8j6fq56v`; the column was too narrow to show the rest. |
+| `=COMPANY_FIELD(H1;"registry_number")`, with that ID in H1 | `00519500`, left-aligned as text, zeros kept. |
+| `=COMPANY_ID_BY_NUMBER(F2;G2)`, with the number `519500` in F2 | `#ERROR!` |
+| The same formula after F2 was switched to plain text | A sentence beginning "No current record in GB lists 519500". |
+| `=COMPANY_ID_BY_NUMBER(F3;G3)`, with F3 `="0111316-2"` and G3 `FI` | An ID beginning `co_5gbg4rt7st92`. |
+| `=COMPANY_FIELD(H3;"legal_form")` and `=COMPANY_FIELD(H3;"registry_number")` | Text beginning "Julkinen osakey", and `0111316-2`. |
+| `=COMPANY_FIELD("co_00000000000000000000000009";"name")` | `#ERROR!`. Its error card: "Error: CompanyRegistryAPI 404 not_found: The requested resource was not found or is not visible. (rivi 187)." |
+| `=COMPANY_SEARCH("ab")` | `#ERROR!`. Its error card: "Error: COMPANY_SEARCH: the query must be 3 to 64 characters. (rivi 31)." |
+| `=COMPANY_ID_BY_NUMBER(F5;G5)`, with both cells empty | `#ERROR!`. Its error card: "Error: COMPANY_ID_BY_NUMBER: give a number and a jurisdiction such as "GB". (rivi 65)." |
+| `=COMPANY_SEARCH("TESCO STORES", "GB", 5)` | `#ERROR!`. Its error card: "Kaavan jäsennysvirhe." (formula parse error). |
+
+"rivi" is Finnish for line: Sheets adds the line of `Code.gs` that threw the
+error. Clicking an error cell opens its card.
+
+**Verified there:** all three functions return live API data from Google's
+servers; a search spills as a table; registry numbers come back as text with
+their leading zeros; a thrown error shows as `#ERROR!` with the function's own
+message on the card; a number cell is refused; and no authorization is asked
+for.
+
+**Not verified there:** `IFERROR` around these functions, the comma form in a
+spreadsheet whose locale uses a decimal point, a real 429 from the API (so
+also how Google's `getAllHeaders()` spells `Retry-After`; the code compares
+header names ignoring case), whether Apps Script's `CacheService` saved any
+request, and whether the API's per-address limit is shared with other Apps
+Script users.
+
+### Outside Google, 15 December 2026
+
 Apps Script cannot run outside Google, so
 [`test-code-gs.mjs`](test-code-gs.mjs) runs `Code.gs` unchanged in Node.js
 with small stand-ins for `UrlFetchApp` (a real HTTP request to the live
@@ -113,20 +162,15 @@ ok   =COMPANY_SEARCH("Marimekko Services", "FI")  after a synthetic 429, Retry-A
 All checks passed; 7 live request(s).
 ```
 
-**Verified:** the functions' logic, the API requests they make and the
-answers they return, the cache saving repeat requests, the readable errors,
-the refusal of a number cell, identifiers returned as text, and the retry on
-a 429 (the 429 responses were synthetic; the live API was not pushed over
-its limit).
+**Verified by this test:** the functions' logic, the API requests they make
+and the answers they return, the cache saving repeat requests (with the
+stand-in cache), the readable errors, the refusal of a number cell,
+identifiers returned as text, and the retry on a 429 (the 429 responses were
+synthetic; the live API was not pushed over its limit).
 
-**Not verified:** anything inside Google. The code has not been run in Apps
-Script or Sheets, so these are untested: whether Sheets shows a returned
-`"00519500"` with its leading zeros, how a thrown error looks in the cell,
-whether `UrlFetchApp` is ever asked for authorization, how Google's
-`getAllHeaders()` spells header names (the code compares them ignoring
-case), whether Apps Script's real `CacheService` behaves like the stand-in,
-and whether the API answers Google's servers the same way as other clients.
-The install steps and limits come from Google's documentation, read on 15
-December 2026; the **Format > Number** menu is from Google's help page
+The limits above come from Google's documentation, read on 15 December 2026.
+The **Format > Number > Plain text** item was used in the spreadsheet test,
+where the Finnish interface calls it **Muoto > Luku > Pelkkä teksti**; the
+English names are from Google's help page
 [Format numbers in a spreadsheet](https://support.google.com/docs/answer/56470),
-which does not name the **Plain text** item.
+which names the **Format > Number** menu but not the **Plain text** item.

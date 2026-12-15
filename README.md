@@ -176,8 +176,9 @@ Current officers:
 Powered by Coragrid
 ```
 
-The MCP client's output is in [`mcp/`](mcp/) and the Google Sheets test
-output in [`sheets/`](sheets/).
+The MCP client's output is in [`mcp/`](mcp/). The Google Sheets functions
+were run in a real spreadsheet on 16 December 2026; what each formula showed,
+and what was not checked, is in [`sheets/`](sheets/).
 
 ## Limitations
 
