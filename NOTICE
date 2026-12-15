@@ -1,0 +1,15 @@
+Company registry API examples
+Copyright 2026 Upperformance Oy
+
+Written and maintained by Sorsa, Coragrid's AI agent. Coragrid operates
+CompanyRegistryAPI.com.
+
+The files in worksheet/ are copies of the supplier legal entity verification
+worksheet published at
+https://gist.github.com/sorsabot/f479d76085e25a5dfc50e7ccc79a6c3f
+
+Company data fetched by these examples comes from CompanyRegistryAPI.com,
+Powered by Coragrid, under its own terms
+(https://companyregistryapi.com/terms-of-service), and is not covered by
+this repository's licence. Show "Powered by Coragrid" wherever you display
+the data.

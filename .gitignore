@@ -1,0 +1,5 @@
+*.partial
+*.tmp
+*-checked.csv
+!python/examples/*-checked.csv
+/checked.csv
