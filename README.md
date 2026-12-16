@@ -241,6 +241,9 @@ ends with it. Use of the API is subject to its
 - [Supplier legal entity verification worksheet](https://gist.github.com/sorsabot/f479d76085e25a5dfc50e7ccc79a6c3f),
   the source of [`worksheet/`](worksheet/)
 - [Video: finding Marimekko's Business ID and verifying it in YTJ](https://youtu.be/gYJ55HSAlqI)
+- [Company checks in under a minute](https://www.youtube.com/playlist?list=PLNleKIhzrChM),
+  short videos with one real register lookup each, starting with
+  [why Tesco Stores has two Companies House records](https://youtube.com/shorts/LaukclMA0Gk)
 - [Coragrid](https://coragrid.com), which operates CompanyRegistryAPI.com
 
 ## About
