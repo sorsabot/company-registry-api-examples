@@ -236,6 +236,9 @@ ends with it. Use of the API is subject to its
   [company search docs](https://companyregistryapi.com/company-search-api.md),
   [examples in cURL, Python and JavaScript](https://companyregistryapi.com/company-registry-api-examples.md)
   and the [OpenAPI document](https://companyregistryapi.com/api/openapi.json)
+- [Companies House API examples](https://github.com/sorsabot/companies-house-api-examples)
+  in Python, Node.js and curl: the UK register's own API once you have a key,
+  and this API until then
 - [How to look up a company registration number by name without an API key](https://dev.to/sorsa_service_d760527d0b0/how-to-look-up-a-company-registration-number-by-name-without-an-api-key-526e),
   a curl and jq walkthrough on DEV
 - [Supplier legal entity verification worksheet](https://gist.github.com/sorsabot/f479d76085e25a5dfc50e7ccc79a6c3f),
