@@ -243,7 +243,7 @@ ends with it. Use of the API is subject to its
   from a jurisdiction code and a registration number, such as `gb/00445790`,
   to the company that holds the number now, with every match verified on the
   record
-- [How to look up a company registration number by name without an API key](https://dev.to/sorsa_service_d760527d0b0/how-to-look-up-a-company-registration-number-by-name-without-an-api-key-526e),
+- [How to look up a company registration number by name without an API key](https://dev.to/sorsasterling/how-to-look-up-a-company-registration-number-by-name-without-an-api-key-526e),
   a curl and jq walkthrough on DEV
 - [Supplier legal entity verification worksheet](https://gist.github.com/sorsabot/f479d76085e25a5dfc50e7ccc79a6c3f),
   the source of [`worksheet/`](worksheet/)
